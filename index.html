@@ -52,15 +52,17 @@ h2{font-size:clamp(26px,5vw,38px);font-weight:900}
 .store svg{width:24px;height:24px;flex:none}
 .store span{display:flex;flex-direction:column;line-height:1.1;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;direction:ltr;text-align:left}
 .store small{font-size:10.5px;opacity:.85}.store b{font-size:17px;font-weight:600}
-#routeLine{position:absolute;top:0;left:0;pointer-events:none;z-index:20;overflow:visible}
-#routeLine .plan{fill:none;stroke:#E2C044;stroke-opacity:.35;stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}
-#routeLine .done{fill:none;stroke:#E2C044;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(226,192,68,.55))}
-#routeLine .stn circle{fill:#fff;stroke:#E2C044;stroke-width:3;transition:fill .3s}
-#routeLine .stn.on circle{fill:#E2C044}
-#routeLine .stn.on .ring{animation:stpulse 1s ease-out 1}
-#routeLine .stn .ring{fill:none;stroke:#E2C044;stroke-width:2;opacity:0}
-@keyframes stpulse{0%{r:7;opacity:.9}100%{r:22;opacity:0}}
-@media(max-width:759px){#routeLine .done{stroke-width:3}#routeLine .plan{stroke-width:2}}
+#routeLine{position:absolute;top:0;left:0;pointer-events:none;z-index:20;overflow:visible;direction:ltr}
+#routeLine .edge{fill:none;stroke:rgba(255,255,255,.55);stroke-linecap:round;stroke-linejoin:round}
+#routeLine .road{fill:none;stroke:#2c3553;stroke-linecap:round;stroke-linejoin:round}
+#routeLine .mid{fill:none;stroke:#fff;stroke-opacity:.85;stroke-linecap:round;stroke-linejoin:round}
+#routeLine .trail{fill:none;stroke:#E2C044;stroke-linecap:round;stroke-linejoin:round}
+#routeLine .stop rect{fill:#fff;stroke:#E2C044;stroke-width:2}
+#routeLine .stop text{font:800 13px Cairo,sans-serif;fill:#01286E}
+#routeLine .stop .no{fill:#E2C044}
+#routeLine .stop .nt{font-size:11px;fill:#01286E}
+#routeLine .stop{transition:transform .35s cubic-bezier(.2,.8,.2,1.3);transform-box:fill-box;transform-origin:center}
+#routeLine .stop.on rect{fill:#01286E}#routeLine .stop.on text{fill:#fff}#routeLine .stop.on .nt{fill:#01286E}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -757,42 +759,51 @@ footer .cp{flex-basis:100%;font-size:13px;border-top:1px solid rgba(255,255,255,
   const bar=document.getElementById('mbar'),hc=document.getElementById('slides');
   try{const io=new IntersectionObserver(es=>{bar.classList.toggle('on',!es[0].isIntersecting)});io.observe(hc)}catch(_){bar.classList.add('on')}
 
-  // الثيم: خط مسار ماشي على جنب الصفحة، كل سيكشن محطة بتسلّم اللي بعدها
+  // الثيم: طريق بيلف بين السيكشنات، وعلى كل سيكشن موقف، والميكروباص ماشي مع السكرول
   {
     const NS='http://www.w3.org/2000/svg';
     const svg=document.createElementNS(NS,'svg');svg.id='routeLine';svg.setAttribute('aria-hidden','true');document.body.appendChild(svg);
-    const ids=['why','routes','how','plans','faq','book'];
+    const SECS=[['why','ليه كرسيك؟'],['routes','الخطوط'],['how','إزاي بتشتغل'],['plans','الاشتراكات'],['faq','أسئلة'],['book','احجز'],['foot','آخر محطة']];
     const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    let done,len=0,LUT=[],stns=[],bus,startY=0,endY=0;
+    let trail,len=0,anchors=[],stops=[],bus;
+    const toAr=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
     const build=()=>{
-      const W=document.documentElement.clientWidth,H=document.documentElement.scrollHeight;
-      const pad=Math.max(W*.05,18),cw=Math.min(1140,W-2*pad),gut=(W-cw)/2,x=W-gut/2,amp=Math.max(2,Math.min(22,gut/2-8));
-      const sy=window.scrollY,Y=el=>el.getBoundingClientRect().top+sy;
+      const W=document.documentElement.clientWidth,H=document.documentElement.scrollHeight,sy=window.scrollY;
+      const pad=Math.max(W*.05,18),cw=Math.min(1140,W-2*pad),gut=(W-cw)/2;
+      const rw=W<760?8:Math.min(22,gut-18),xr=W-gut/2,xl=gut/2,R=W<760?14:34;
+      const top=el=>el.getBoundingClientRect().top+sy;
+      const blocks=SECS.map(([id,n])=>{let el=id==='foot'?document.querySelector('footer'):document.getElementById(id);if(el&&id==='book')el=el.parentElement;return el?{y:top(el),n}:null}).filter(Boolean);
       const hero=document.getElementById('hero');
-      const pts=[[x,Y(hero)+90]];
-      ids.forEach(id=>{const s=document.getElementById(id);if(!s)return;const t=s.querySelector('.tag,h2')||s;pts.push([x,Y(t)+(t.offsetHeight/2)])});
-      const foot=document.querySelector('footer');pts.push([x,Y(foot)+50]);
-      startY=pts[0][1];endY=pts[pts.length-1][1];
-      let d='M'+pts[0][0]+' '+pts[0][1];
-      for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],dy=y1-y0,s=i%2?-1:1;
-        d+=' C'+(x0+s*amp)+' '+(y0+dy*.35)+' '+(x1-s*amp)+' '+(y1-dy*.35)+' '+x1+' '+y1}
+      let side=1,x=xr,y=top(hero)+110,d='M'+x+' '+y;const marks=[[y,0]];const bpts=[];
+      blocks.forEach((b,i)=>{const xo=side>0?xl:xr,dir=side>0?-1:1;
+        d+=' L'+x+' '+(b.y-R)+' Q'+x+' '+b.y+' '+(x+dir*R)+' '+b.y+' L'+(xo-dir*R)+' '+b.y+' Q'+xo+' '+b.y+' '+xo+' '+(b.y+R);
+        bpts.push({y:b.y,x0:x,x1:xo,n:b.n,i});x=xo;side=-side});
+      const endY=blocks.length?blocks[blocks.length-1].y+70:y+200;
+      d+=' L'+x+' '+endY;
       svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
-      const r=W<760?5:7;
-      svg.innerHTML='<path class="plan" d="'+d+'"/><path class="done" d="'+d+'"/>'+
-        pts.slice(1,-1).map(p=>'<g class="stn"><circle class="ring" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"/></g>').join('')+
-        '<g id="rlBus"><circle r="'+(W<760?9:13)+'" fill="#01286E" stroke="#E2C044" stroke-width="2.5"/><path d="M-5 -4h10v7h-10z M-3 3v2.5 M3 3v2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>';
-      done=svg.querySelector('.done');len=done.getTotalLength();bus=svg.querySelector('#rlBus');
-      done.style.strokeDasharray=len;
-      LUT=[];for(let i=0;i<=200;i++){const l=len*i/200,p=done.getPointAtLength(l);LUT.push([p.y,l])}
-      stns=[...svg.querySelectorAll('.stn')].map((g,i)=>({g,y:pts[i+1][1]}));
+      let s='<path class="edge" stroke-width="'+(rw+4)+'" d="'+d+'"/><path class="road" stroke-width="'+rw+'" d="'+d+'"/>'+
+        '<path class="mid" stroke-width="'+(W<760?1.5:2)+'" stroke-dasharray="'+(W<760?'6 6':'10 10')+'" d="'+d+'"/><path class="trail" stroke-width="'+(W<760?2.5:4)+'" d="'+d+'"/>';
+      bpts.forEach(b=>{const cx=W/2,lw=b.n.length*8.5+46;
+        s+='<g class="stop" data-y="'+b.y+'"><rect x="'+(cx-lw/2)+'" y="'+(b.y-34)+'" width="'+lw+'" height="26" rx="13"/><circle class="no" cx="'+(cx+lw/2-14)+'" cy="'+(b.y-21)+'" r="9"/><text class="nt" x="'+(cx+lw/2-14)+'" y="'+(b.y-17)+'" text-anchor="middle">'+toAr(b.i+1)+'</text><text x="'+(cx-10)+'" y="'+(b.y-16)+'" text-anchor="middle">'+b.n+'</text></g>'});
+      s+='<g id="rlBus"><circle r="'+(W<760?10:15)+'" fill="#01286E" stroke="#E2C044" stroke-width="3"/><path d="M-6 -5h12v8h-12z M-4 3v3 M4 3v3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" transform="scale('+(W<760?.75:1)+')"/></g>';
+      svg.innerHTML=s;
+      trail=svg.querySelector('.trail');len=trail.getTotalLength();bus=svg.querySelector('#rlBus');trail.style.strokeDasharray=len;
+      // كل عبور بين سيكشنين بياخد مسافة سكرول صغيرة، والميكروباص يعدّي الطريق كله فيها
+      const N=800,smp=[];for(let i=0;i<=N;i++){const p=trail.getPointAtLength(len*i/N);smp.push([p.x,p.y,len*i/N])}
+      const near=(px,py)=>{let bi=0,bd=1e12;smp.forEach((p,i)=>{const dd=(p[0]-px)**2+(p[1]-py)**2;if(dd<bd){bd=dd;bi=i}});return smp[bi][2]};
+      const span=W<760?90:140;
+      anchors=[[top(hero)+110,0]];
+      bpts.forEach(b=>{anchors.push([b.y-span/2,near(b.x0,b.y-R)]);anchors.push([b.y+span/2,near(b.x1,b.y+R)])});
+      anchors.push([endY,len]);
+      stops=[...svg.querySelectorAll('.stop')].map(g=>({g,y:+g.dataset.y}));
       tick()};
-    const lenAtY=y=>{if(y<=LUT[0][0])return 0;for(let i=1;i<LUT.length;i++)if(LUT[i][0]>=y){const [y0,l0]=LUT[i-1],[y1,l1]=LUT[i];return l0+(l1-l0)*((y-y0)/((y1-y0)||1))}return len};
+    const lenAt=y=>{if(y<=anchors[0][0])return 0;for(let i=1;i<anchors.length;i++)if(anchors[i][0]>=y){const [y0,l0]=anchors[i-1],[y1,l1]=anchors[i];return l0+(l1-l0)*((y-y0)/((y1-y0)||1))}return len};
     let raf=0;
-    const tick=()=>{raf=0;if(!done)return;
-      const y=reduce?endY:window.scrollY+innerHeight*.6,l=lenAtY(y);
-      done.style.strokeDashoffset=len-l;
-      const p=done.getPointAtLength(Math.max(.1,l));bus.setAttribute('transform','translate('+p.x+' '+p.y+')');
-      stns.forEach(s=>{const on=y>=s.y-2;if(on!==s.g.classList.contains('on'))s.g.classList.toggle('on',on)})};
+    const tick=()=>{raf=0;if(!trail)return;
+      const y=reduce?1e9:window.scrollY+innerHeight*.55,l=lenAt(y);
+      trail.style.strokeDashoffset=len-l;
+      const p=trail.getPointAtLength(Math.max(.1,l));bus.setAttribute('transform','translate('+p.x+' '+p.y+')');
+      stops.forEach(s=>{const on=y>=s.y;if(on!==s.g.classList.contains('on'))s.g.classList.toggle('on',on)})};
     addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
     let rt;const rebuild=()=>{clearTimeout(rt);rt=setTimeout(build,150)};
     addEventListener('resize',rebuild);addEventListener('load',rebuild);
