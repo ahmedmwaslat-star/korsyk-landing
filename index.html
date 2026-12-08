@@ -52,6 +52,10 @@ h2{font-size:clamp(26px,5vw,38px);font-weight:900}
 .store svg{width:24px;height:24px;flex:none}
 .store span{display:flex;flex-direction:column;line-height:1.1;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;direction:ltr;text-align:left}
 .store small{font-size:10.5px;opacity:.85}.store b{font-size:17px;font-weight:600}
+/* شارة «قريباً»: بتظهر لوحدها طول ما رابط المتجر لسه href="#"، وتختفي لما المطور يحط الرابط الحقيقي */
+.store{position:relative}
+.store[href="#"]{cursor:default}.store[href="#"]:hover{transform:none}
+.store[href="#"]::after{content:'قريباً';position:absolute;top:-9px;left:-8px;padding:1px 9px;border-radius:999px;background:var(--gold,#E2C044);color:#01286E;font:800 11.5px/1.5 'Cairo',system-ui,sans-serif;box-shadow:0 4px 10px -4px rgba(0,0,0,.5);pointer-events:none}
 .tag .stn{font-weight:900;color:var(--navy);padding-inline-end:8px;margin-inline-end:2px;border-inline-end:1.5px solid color-mix(in srgb,var(--blue) 30%,transparent)}
 .hero .tag .stn{color:var(--gold)}
 :root[data-theme=dark] .tag .stn{color:var(--gold)}
@@ -592,7 +596,7 @@ footer .cp{flex-basis:100%;font-size:13px;border-top:1px solid rgba(255,255,255,
   document.querySelectorAll('[data-wa]').forEach(a=>{a.href=WA+encodeURIComponent(a.dataset.wa)});
 
   // أزرار المتاجر: لحد ما المطور يحط الـ deep link، الضغطة مش بتعمل حاجة
-  document.querySelectorAll('.store').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault()}));
+  document.querySelectorAll('.store').forEach(a=>{if(a.getAttribute('href')==='#')a.setAttribute('aria-label',a.getAttribute('aria-label')+' (قريباً)');a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault()})});
 
   // تتبّع الضغطات (Meta Pixel / Google Analytics لو موجودين)
   document.addEventListener('click',e=>{
