@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كرسيك – احجز كرسيك</title>
+<meta name="claude:search" content="صفحة لاندينج عربية حديثة لخدمة ميكروباص يومية بكرسي محجوز وخطوط ثابتة. فيها شاشات تطبيق، أداة تختار بيها خطك، مقارنة المشاكل والحلول، خطوات الحجز، الاشتراكات، أسئلة شائعة وأزرار حجز وواتساب ثابتة على الموبايل. ألوان أزرق وكحلي ولمسة ذهبي.">
+<meta name="description" content="كرسيك: ميكروباص يومي بكرسي محجوز باسمك، من نقطة ثابتة في ميعاد ثابت، من الأحد للخميس. خطوط من حلوان ومايو لمدينة نصر وشيراتون والتجمع وأكتوبر.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="كرسيك – كرسيك مضمون.. وميعادك ثابت">
+<meta property="og:description" content="ميكروباص يومي بكرسي محجوز باسمك، من نقطة ثابتة في ميعاد ثابت. احجز كرسيك دلوقتي.">
+<meta name="theme-color" content="#0459E6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230459E6'/%3E%3Cpath d='M10 16.5l4 4 8-9' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!-- لما تنشر الصفحة على دومين كرسيك: حط كود Meta Pixel هنا. كل زراير الحجز والواتساب بتبعت أحداث (BookClick / WhatsAppClick) لوحدها. -->
+<style>
+/* VOICE: عامية سريعة وواثقة، شكل منتج حقيقي مش لعبة
+   IDEA: تذكرة الحجز في التطبيق – كرسي واحد متعلّم باسمك
+   PICTURE: شاشات التطبيق الحقيقية بستايلها، وأداة "اختار خطك"
+   COLOUR and TYPE: أبيض ورمادي مزرق للخلفيات، أزرق #0459E6 للأكشن، كحلي #01286E للعناوين والأقسام الغامقة، ذهبي #E2C044 لمسات صغيرة؛ Cairo
+   LAYOUT: عمود واحد على الموبايل مع شريط حجز ثابت تحت، عمودين فوق ٨٦٠px */
+:root{color-scheme:light dark;--navy:#01286E;--blue:#0459E6;--gold:#E2C044;--wa:#25D366;--bg:light-dark(#fff,#06112b);--alt:light-dark(#F4F7FD,#0a1938);--card:light-dark(#fff,#0f2148);--ink:light-dark(#0b1d40,#eef2fa);--head:light-dark(#01286E,#fff);--mute:light-dark(#5b6882,#a7b4cd);--line:light-dark(#e3e9f4,#1d3266);--tint:light-dark(#EAF1FE,#13306a);--red:light-dark(#FDECEC,#3a1a24);--redi:light-dark(#d64545,#ff8a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance;color:var(--head)}
+h2{font-size:clamp(26px,5vw,38px);font-weight:900}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.wrap{max-width:1140px;margin-inline:auto}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--tint);color:var(--blue);font-weight:800;font-size:14px;padding:4px 14px;border-radius:99px;margin-bottom:12px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.sub{color:var(--mute);margin:10px 0 0;font-size:17px;max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;font:800 17px Cairo,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(4,89,230,.3)}
+.btn-ghost{background:var(--card);color:var(--head);border:1.5px solid var(--line)}
+.btn svg{width:20px;height:20px}.wa-i{color:var(--wa)}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--tint);color:var(--blue)}.ic svg{width:20px;height:20px;stroke-width:2}
+.ph{background:rgba(226,192,68,.18);border:1px dashed var(--gold);border-radius:6px;padding:0 6px;font-weight:700}
+.inl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:28px;color:var(--mute);font-weight:700}
+.lg-d{display:none}:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:block}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.plan,.steps li,.pr,.mapc,.pp,.day{transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.plan:hover,.steps li:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(1,40,110,.35)}}
+.btn-blue{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);background-size:250% 100%;background-position:120% 0;transition:transform .15s,box-shadow .15s,background-position .6s}.btn-blue:hover{background-position:-20% 0}
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px 6px 18px;border-radius:14px;background:#000;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);transition:transform .15s}
+.store:hover{transform:translateY(-2px)}.store:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.store svg{width:24px;height:24px;flex:none}
+.store span{display:flex;flex-direction:column;line-height:1.1;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;direction:ltr;text-align:left}
+.store small{font-size:10.5px;opacity:.85}.store b{font-size:17px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px max(5vw,18px)}
+.top img{height:32px;width:auto}
+.top nav{display:none;gap:22px;margin-inline-start:auto}
+.top nav a{color:var(--head);text-decoration:none;font-weight:700;font-size:15px}.top nav a:hover{color:var(--blue)}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px;border-radius:12px;margin-inline-start:auto}
+@media(min-width:900px){.top{display:grid;grid-template-columns:1fr auto 1fr}.top>a:first-child{justify-self:start}.top nav{display:flex;margin:0;justify-self:center;gap:30px}.top .btn{justify-self:end;margin:0}}
+</style>
+<header class="top">
+  <a href="#hero" aria-label="كرسيك"><img class="lg-l" src="logo-color.png" alt="Korsyk كرسيك"><img class="lg-d" src="logo-white.png" alt="Korsyk كرسيك"></a>
+  <nav aria-label="أقسام الصفحة"><a href="#routes">الخطوط</a><a href="#how">إزاي بتشتغل</a><a href="#plans">الاشتراكات</a><a href="#faq">أسئلة</a></nav>
+  <a class="btn btn-blue" data-cta="BookClick" href="https://forms.gle/z2jGFJ7Aq1rJMF6B8" target="_blank" rel="noopener">احجز كرسيك</a>
+</header>
+
+<!-- ===== 1. Hero ===== -->
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 600px at 18% 60%,rgba(4,89,230,.55),transparent 65%),linear-gradient(135deg,#071a52 0%,#01286E 55%,#021a4a 100%);padding:clamp(36px,6vw,72px) max(5vw,18px) 0}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:8px;min-height:clamp(560px,72vh,680px)}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1fr 1fr;align-items:center}}
+.slides{display:grid;position:relative;z-index:3}
+.slide{grid-area:1/1;transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.slide:not(.on){opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden}
+.hero .tag{background:rgba(255,255,255,.1);color:#fff}
+.hero h1{color:#fff;font-size:clamp(36px,7vw,60px);font-weight:900;line-height:1.15}
+.hero h1 span{display:block;color:var(--gold)}
+.hero .lead{font-size:clamp(17px,2.4vw,19px);color:#d3def5;margin:16px 0 0;max-width:36ch}
+.hero .lead b{color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font:800 17px Cairo,sans-serif;text-decoration:none;transition:transform .15s,background .2s}
+.pill:hover{transform:translateY(-2px)}.pill svg{width:20px;height:20px}
+.pill.solid{background:#fff;color:var(--navy)}
+.pill.line{border:1.5px solid rgba(255,255,255,.55);color:#fff}.pill.line:hover{background:rgba(255,255,255,.1)}
+.pill:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rt2{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none;max-width:460px}
+.rt2 li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px}
+.rt2 li.to{background:rgba(226,192,68,.16);border-color:rgba(226,192,68,.45)}
+.hero .facts2{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:#d3def5;font-weight:700;font-size:15px}
+.hero .facts2 li{display:flex;align-items:center;gap:8px}.hero .facts2 svg{width:18px;height:18px;color:var(--gold)}
+/* الموبايل الكبير المايل زي صورة */
+.big{position:relative;height:100%;min-height:440px;z-index:1}
+.dev{position:absolute;width:min(340px,78vw);left:50%;top:6%;translate:-50% 0;rotate:-14deg;border-radius:44px;padding:10px;background:linear-gradient(145deg,#2b3550,#0d1428);box-shadow:0 60px 90px -30px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.08)}
+.dev .scr2{border-radius:34px;overflow:hidden;display:grid;background:#fff}
+.dev .scr2>.s{grid-area:1/1;transition:opacity .7s}
+.dev .scr2>.s:not(.on){opacity:0}
+.dev{-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 94%);mask-image:linear-gradient(180deg,#000 52%,transparent 94%)}
+.big{overflow:visible}
+@media(max-width:899px){.big{min-height:380px;margin-top:20px}.dev{top:0;width:min(300px,74vw)}}
+.appbar{position:relative;z-index:5;border-top:1px solid rgba(255,255,255,.12);background:rgba(2,14,46,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-inline:calc(-1 * max(5vw,18px))}
+.appbar .in{max-width:1140px;margin-inline:auto;padding:14px max(5vw,18px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+@media(min-width:1240px){.appbar .in{padding-inline:0}}
+.appbar p{margin:0;display:flex;align-items:center;gap:10px;color:#c8d3ea;font-size:16px}
+.appbar p b{color:#fff}.appbar p svg{width:22px;height:22px;color:var(--gold);flex:none}
+.stores.sm .store{min-height:44px;padding:4px 14px;border-radius:12px}
+.stores.sm .store svg{width:20px;height:20px}.stores.sm .store b{font-size:15px}.stores.sm .store small{font-size:9.5px}
+@media(max-width:600px){.appbar .in{justify-content:center;text-align:center}.appbar p{justify-content:center}}
+.hstores{position:absolute;z-index:4;left:50%;bottom:clamp(22px,4vw,40px);translate:-50% 0;display:grid;justify-items:center;gap:10px;width:max-content;max-width:100%}
+.hsl{font-size:14px;font-weight:800;color:#fff;background:rgba(1,40,110,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:3px 14px;border-radius:99px}
+.hstores .stores{justify-content:center}
+.hstores .store{box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.hdots{position:absolute;z-index:4;bottom:26px;inset-inline-start:0;display:flex;gap:8px}
+@media(max-width:899px){.hdots{position:static;margin-top:26px}}
+.hdots button{width:10px;height:10px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .35s,background .35s}
+.hdots button.on{width:34px;background:var(--gold)}
+.hdots button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* شاشات التطبيق */
+.s{background:#F3F6FC;color:#0b1d40;font:12px/1.45 Cairo,sans-serif;text-align:start;display:flex;flex-direction:column;aspect-ratio:390/780;overflow:hidden;position:relative}
+.s svg{width:14px;height:14px;stroke-width:2.2}
+.s .sb{display:flex;justify-content:space-between;padding:8px 16px 0;font-size:10px;font-weight:700;opacity:.85}
+.s .bh{background:#0459E6;color:#fff;padding:0 0 46px}
+.s .bh .k{font-size:11px;opacity:.85;padding:10px 16px 0;margin:0}
+.s .bh h4{margin:2px 16px 0;font-size:21px;font-weight:900;line-height:1.25;color:#fff}
+.s .cd{background:#fff;border-radius:16px;margin:-34px 12px 0;padding:6px 12px 12px;box-shadow:0 10px 24px -12px rgba(1,40,110,.3);position:relative}
+.s .fld{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf1f8}
+.s .fld small{display:block;color:#6b7891;font-size:10px}
+.s .fld b{font-size:14px;font-weight:800}
+.s .dot{width:12px;height:12px;border-radius:50%;border:3px solid #0459E6;flex:none}
+.s .sq{width:10px;height:10px;border-radius:3px;background:#01286E;flex:none;margin-inline:1px}
+.s .pb{display:block;background:#0459E6;color:#fff;border-radius:12px;text-align:center;font-weight:800;font-size:13px;padding:9px;margin-top:10px}
+.s .sec{font-weight:800;font-size:12px;margin:14px 14px 8px}
+.s .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 12px}
+.s .tl{background:#fff;border:1px solid #e6ebf4;border-radius:12px;padding:8px;display:flex;align-items:center;gap:8px}
+.s .tl .i{width:26px;height:26px;border-radius:8px;background:#EAF1FE;color:#0459E6;display:grid;place-items:center;flex:none}
+.s .tl b{display:block;font-size:12px}.s .tl small{color:#6b7891;font-size:10px}
+.s .top2{background:#fff;padding:10px 14px 10px;border-bottom:1px solid #e6ebf4}
+.s .top2 b{font-size:15px;font-weight:900;display:flex;align-items:center;gap:6px}
+.s .top2 small{color:#6b7891;font-size:10px}
+.s .chips{display:flex;gap:6px;margin-top:8px;overflow:hidden}
+.s .chips span{flex:none;border:1px solid #dfe6f2;border-radius:99px;padding:2px 10px;font-size:10.5px;font-weight:700}
+.s .chips .on{background:#01286E;color:#fff;border-color:#01286E}
+.s .car{background:#fff;border:1px solid #e6ebf4;border-radius:14px;margin:10px 12px 0;padding:10px 12px}
+.s .car .r{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.s .car .tm{font-size:15px;font-weight:900;white-space:nowrap}
+.s .bd{font-size:10px;font-weight:800;padding:1px 8px;border-radius:99px;background:#e7f7ee;color:#11804a;white-space:nowrap}
+.s .bd.w{background:#fff6d8;color:#8a6a00}
+.s .car small{display:block;color:#6b7891;font-size:10px}
+.s .via{display:flex;align-items:center;gap:6px;background:#EEF3FD;border-radius:9px;padding:4px 8px;margin:7px 0;font-size:10.5px}
+.s .via svg{color:#0459E6;width:12px;height:12px}
+.s .car .ft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf1f8;padding-top:8px;margin-top:4px}
+.s .car .ft span{font-size:10.5px;font-weight:700;display:flex;align-items:center;gap:4px}
+.s .car .ft svg{color:#0459E6;width:12px;height:12px}
+.s .mini{background:#0459E6;color:#fff;border-radius:9px;font-weight:800;font-size:11px;padding:3px 14px}
+.s .tk{margin:-34px 12px 0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 24px -12px rgba(1,40,110,.3);position:relative}
+.s .tk .nv{background:#01286E;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.s .tk .nv small{opacity:.75;font-size:10px;display:block}
+.s .tk .nv b{font-size:22px;font-weight:900;line-height:1.1}
+.s .seat{background:#0459E6;border-radius:10px;padding:3px 10px;text-align:center;font-size:10px;line-height:1.2;box-shadow:0 0 0 2px #E2C044}
+.s .seat b{display:block;font-size:17px}
+.s .tk .bd2{padding:10px 12px;display:grid;gap:8px}
+.s .pk{display:flex;gap:8px;align-items:center}
+.s .pk .i{width:30px;height:30px;border-radius:9px;background:#EAF1FE;color:#0459E6;display:grid;place-items:center;flex:none}
+.s .pk b{font-size:13px;display:block}.s .pk small{color:#6b7891;font-size:10px}
+.s .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.s .two span{border-radius:10px;text-align:center;font-weight:800;font-size:11.5px;padding:7px}
+.s .two .a{background:#EAF1FE;color:#0459E6}.s .two .b{background:#F3F6FC;color:#0b1d40}
+.s .rule{display:flex;gap:8px;align-items:flex-start;background:#fff;border-radius:12px;margin:8px 12px 0;padding:8px 10px;border:1px solid #e6ebf4}
+.s .rule .i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none;background:#fff6d8;color:#8a6a00}
+.s .rule b{font-size:11.5px;display:block}.s .rule small{color:#6b7891;font-size:10px}
+.s .nav{margin-top:auto;background:#fff;border-top:1px solid #e6ebf4;display:grid;grid-template-columns:repeat(3,1fr);padding:6px 0 10px;text-align:center;font-size:9.5px;font-weight:700;color:#6b7891}
+.s .nav span{display:grid;justify-items:center;gap:1px}.s .nav .on{color:#0459E6}
+</style>
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div>
+      <div class="slides" id="slides">
+        <div class="slide on">
+          <span class="tag">مواصلاتك اليومية للشغل والجامعة</span>
+          <h1>كرسيك مضمون..<span>وميعادك ثابت</span></h1>
+          <p class="lead">احجز كرسيك مرة.. واركب كل يوم من نفس النقطة في نفس الميعاد.</p>
+          <div class="pills">
+            <a class="pill solid" data-cta="BookClick" href="https://forms.gle/z2jGFJ7Aq1rJMF6B8" target="_blank" rel="noopener">احجز كرسيك <i data-lucide="arrow-left"></i></a>
+            <a class="pill line" data-cta="WhatsAppClick" data-wa="أهلاً كرسيك، عايز أعرف المواعيد والسعر على خطي." href="https://wa.me/201132409288" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>كلمنا واتساب</a>
+          </div>
+        </div>
+      </div>
+      <ul class="facts2">
+        <li><i data-lucide="armchair"></i>كرسي باسمك</li>
+        <li><i data-lucide="map-pin"></i>نقطة ثابتة وميعاد ثابت</li>
+        <li><i data-lucide="calendar-days"></i>الأحد للخميس</li>
+      </ul>
+    </div>
+    <div class="big">
+      <div class="dev" aria-hidden="true"><div class="scr2"><div class="s on">
+  <div class="bh"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><p class="k">كرسيك محجوز كل يوم</p><h4>رايح فين كل يوم؟</h4></div>
+  <div class="cd">
+    <div class="fld"><span class="dot"></span><div><small>من</small><b>حلوان</b></div></div>
+    <div class="fld"><span class="sq"></span><div><small>إلى</small><b>مدينة نصر</b></div></div>
+    <span class="pb">اعرض العربيات</span>
+  </div>
+  <div class="sec">الوجهات</div>
+  <div class="g2">
+    <div class="tl"><span class="i"><i data-lucide="building-2"></i></span><div><b>مدينة نصر</b></div></div>
+    <div class="tl"><span class="i"><i data-lucide="building-2"></i></span><div><b>التجمع</b></div></div>
+    <div class="tl"><span class="i"><i data-lucide="building-2"></i></span><div><b>شيراتون</b></div></div>
+    <div class="tl"><span class="i"><i data-lucide="building-2"></i></span><div><b>أكتوبر</b></div></div>
+  </div>
+  <div class="nav"><span class="on"><i data-lucide="house"></i>الرئيسية</span><span><i data-lucide="ticket"></i>اشتراكاتي</span><span><i data-lucide="user-round"></i>حسابي</span></div>
+</div></div></div>
+    </div>
+  </div>
+  <div class="appbar">
+    <div class="in">
+      <p><i data-lucide="smartphone"></i><span><b>حمّل تطبيق كرسيك</b> وتابع كرسيك وميعادك من موبايلك.</span></p>
+      <div class="stores sm">
+            <!-- المطور: حط الـ deep link بتاع App Store في href -->
+            <a class="store" data-cta="AppStoreClick" data-store="ios" href="#" aria-label="حمّل تطبيق كرسيك من App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+            <!-- المطور: حط الـ deep link بتاع Google Play في href -->
+            <a class="store" data-cta="GooglePlayClick" data-store="android" href="#" aria-label="حمّل تطبيق كرسيك من Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#gplay"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+          </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. Why (simple: 3 promises) ===== -->
+<style>
+.why5{background:var(--alt)}
+.why5 .hd5{text-align:center;max-width:640px;margin:0 auto clamp(26px,4vw,40px)}
+.why5 .hd5 .sub{margin-inline:auto}
+.prom{display:grid;gap:14px;max-width:1040px;margin-inline:auto}
+@media(min-width:860px){.prom{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);display:flex;gap:16px;align-items:flex-start;transition:transform .25s,box-shadow .25s}
+@media(min-width:860px){.pr{flex-direction:column}}
+@media(hover:hover){.pr:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(1,40,110,.35)}}
+.pr .ic{width:56px;height:56px;border-radius:18px;background:var(--blue);color:#fff}
+.pr .ic svg{width:28px;height:28px}
+.pr h3{font-size:clamp(21px,2.6vw,26px);font-weight:900}
+.pr p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.pr p s{text-decoration-color:var(--redi)}
+</style>
+<section class="band why5" id="why">
+  <div class="wrap">
+    <div class="hd5"><span class="tag">ليه كرسيك؟</span><h2>توصل مرتاح.. وتلحق</h2></div>
+    <div class="prom">
+      <div class="pr"><span class="ic"><i data-lucide="armchair"></i></span><div><h3>كرسيك محجوز</h3><p>بدل <s>مفيش كرسي</s></p></div></div>
+      <div class="pr"><span class="ic"><i data-lucide="clock-3"></i></span><div><h3>الميعاد مظبوط</h3><p>بدل <s>واقف ساعة</s></p></div></div>
+      <div class="pr"><span class="ic"><i data-lucide="map-pin"></i></span><div><h3>من نقطتك</h3><p>بدل <s>تبدّل ٣ مواصلات</s></p></div></div>
+    </div>
+    <div class="inl"><a class="btn btn-blue" data-cta="BookClick" href="https://forms.gle/z2jGFJ7Aq1rJMF6B8" target="_blank" rel="noopener">احجز كرسيك <i data-lucide="arrow-left"></i></a></div>
+  </div>
+</section>
+
+<!-- ===== 3. Routes: zoomable map ===== -->
+<style>
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+.legend2{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:800;color:var(--head)}
+.legend2 span{display:flex;align-items:center;gap:8px}.legend2 i{width:22px;height:6px;border-radius:9px}
+.mapc{margin-top:26px;width:100vw;margin-inline:calc(50% - 50vw);background:var(--card);border-block:1px solid var(--line);overflow:hidden}
+.mapc .rbar{max-width:1140px;margin-inline:auto;border-top:0;padding-inline:max(5vw,18px)}
+@media(min-width:1240px){.mapc .rbar{padding-inline:0}}
+.cmap{position:relative;background:#0a1c4e;touch-action:manipulation}
+@media(min-width:760px){.cmap{height:clamp(480px,62vh,680px)}}
+@media(max-width:759px){.cmap{padding-top:100%}.mapc .cmap>svg{bottom:auto;height:100vw}.mapc .cmap .rcard{position:relative;z-index:6;inset:auto;width:auto;bottom:auto}}
+.cmap>svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr;font-family:Cairo,sans-serif}
+.cmap .grid{fill:none;stroke:rgba(255,255,255,.045);stroke-width:1px}
+.cmap .main{fill:none;stroke:rgba(255,255,255,.12);stroke-width:2.5px;stroke-linecap:round}
+.cmap .nile{fill:none;stroke:#1e4fb0;stroke-width:18px;stroke-linecap:round}
+.cmap .nile2{fill:none;stroke:#2f6be0;stroke-width:6px;stroke-linecap:round;opacity:.6}
+.cmap .zone{cursor:pointer}
+.cmap .zone .glow{transition:opacity .3s;opacity:.55}
+.cmap .zone:hover .glow,.cmap .zone.on .glow{opacity:1}
+.cmap .zone .ring{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1.2px;stroke-dasharray:3 5}
+.cmap .zone.on .ring{stroke:rgba(226,192,68,.8);stroke-dasharray:none;stroke-width:1.6px}
+.cmap .rt{fill:none;stroke-width:3px;stroke-linecap:round;opacity:.3;transition:opacity .3s}
+.cmap .rt.sel{opacity:1;stroke-width:4px;stroke-dasharray:1 9;animation:flow 1s linear infinite}
+.cmap .rt.selbg{opacity:.9;stroke-width:4px;filter:url(#glow)}
+@keyframes flow{to{stroke-dashoffset:-10}}
+.cmap .street{fill:none;stroke:rgba(255,255,255,.35);stroke-width:6px;stroke-linecap:round}
+.cmap .street2{fill:none;stroke:rgba(255,255,255,.22);stroke-width:3px;stroke-linecap:round}
+.cmap .stname{font-size:11px;font-weight:700;fill:rgba(255,255,255,.35)}
+.pk text{font-size:15px;font-weight:800;fill:#fff;paint-order:stroke;stroke:#0a1c4e;stroke-width:5px;stroke-linejoin:round}
+.pk.zl text{font-size:17px;font-weight:900;fill:#fff}
+.pk.zl .cnt{font-size:12px;font-weight:800;fill:#E2C044}
+.pk.og{cursor:pointer}.pk.og .c{stroke:#0a1c4e;stroke-width:3}
+.pk.og .pulse{fill:none;stroke-width:2;opacity:0}
+.pk.og.on .pulse{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{r:11;opacity:.9}100%{r:30;opacity:0}}
+.pk.st{cursor:pointer}.pk.st circle{fill:#fff;stroke:#0a1c4e;stroke-width:2}
+.pk.st.in circle{fill:#0a1c4e;stroke:#fff;stroke-width:2}
+.pk.st.on circle{fill:#E2C044;stroke:#fff;stroke-width:2.5}
+.pk.st text{font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
+.pk.rn text{font-size:11px;font-weight:700;fill:rgba(255,255,255,.45);stroke-width:4px;opacity:0;transition:opacity .3s}.zoom .pk.rn text{opacity:1}
+.zoom .pk.st text{opacity:1}.zoom .pk.st.hid text{opacity:0}.pk.st.on text{fill:#E2C044}
+.zoom .pk.zl{opacity:0}.pk.zl{transition:opacity .3s}
+.sub .req{color:var(--blue);font-weight:800}
+.rcard{position:absolute;z-index:6;bottom:16px;inset-inline-start:max(16px,calc(50% - 570px));display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:10px 10px 10px 16px;padding-inline-start:18px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);width:min(420px,calc(100% - 32px))}
+.rinfo{flex:1;min-width:0}
+.rinfo small{display:block;font-size:12px;font-weight:700;color:#5b6882}
+.rinfo b{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:900;color:#01286E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rinfo .ar{font-style:normal;color:var(--gold)}
+.rdrop{display:block;font-size:13px;font-weight:700;color:#0459E6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdrop:empty{display:none}
+.wab{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#e9f9ef;color:#25D366}
+.wab svg{width:24px;height:24px}
+.rcard .bk{flex:none;min-height:48px;padding:0 22px;border-radius:14px;font-size:16px}
+.wab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:759px){.cmap .rcard{position:static;width:auto;margin:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}}
+.cmap .hint{position:absolute;top:14px;inset-inline-end:max(14px,calc(50% - 570px));background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:700;color:#fff;pointer-events:none}
+.cmap .back{position:absolute;top:14px;inset-inline-start:max(14px,calc(50% - 570px));display:none;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:#E2C044;color:#01286E;font:800 14px Cairo,sans-serif;cursor:pointer}
+.cmap.zoomed .back{display:inline-flex}@media(max-width:600px){.cmap.zoomed .hint{display:none}}.cmap .back svg{width:16px;height:16px}
+.cmap .back:focus-visible,.cmap g:focus-visible{outline:3px solid var(--gold)}
+.rbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.rbar b{font-size:20px;color:var(--head);display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.rbar b .ar{color:var(--gold)}
+.rbar .acts{display:flex;gap:10px;flex:1 1 280px;justify-content:flex-end}
+.rbar .acts .btn{flex:1 1 140px;min-height:50px;font-size:16px;white-space:nowrap;padding:0 14px}
+.newl{margin:14px 0 0;text-align:center;font-weight:700;color:var(--mute)}
+.newl a{color:var(--blue);font-weight:800}
+</style>
+<section class="band" id="routes" style="padding-bottom:clamp(28px,4vw,48px)">
+  <div class="wrap">
+    <div class="mhead">
+      <div><span class="tag">الخطوط</span><h2>شوف خطك</h2><p class="sub">اختار نقطتك، ودوس على وجهتك تشوف نقط النزول. منطقتك مش هنا؟ <a class="req" data-cta="WhatsAppClick" data-wa="أهلاً كرسيك، عايز خط من [منطقتي] لـ [وجهتي]." href="https://wa.me/201132409288" target="_blank" rel="noopener">اطلب خطك</a></p></div>
+      <div class="legend2"><span><i style="background:#E2C044"></i>من حلوان</span><span><i style="background:#5b9bff"></i>من مايو</span></div>
+    </div>
+    <div class="mapc">
+      <div class="cmap" id="cmap">
+        <svg id="msvg" role="group" aria-label="خريطة خطوط كرسيك"></svg>
+        <button type="button" class="back" id="mback"><i data-lucide="arrow-right"></i>كل الخطوط</button>
+        <span class="hint" id="mhint">دوس على وجهتك تشوف نقط النزول</span>
+        <div class="rcard" aria-live="polite">
+          <div class="rinfo"><small>خطك</small><b><span id="rFrom">حلوان</span><i class="ar">←</i><span id="rTo">مدينة نصر</span></b><span class="rdrop" id="rDrop"></span></div>
+          <a class="wab" id="rWa" data-cta="WhatsAppClick" href="https://wa.me/201132409288" target="_blank" rel="noopener" aria-label="اسأل على المواعيد والسعر واتساب" title="مواعيد وسعر"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
+          <a class="btn btn-blue bk" data-cta="BookClick" href="https://forms.gle/z2jGFJ7Aq1rJMF6B8" target="_blank" rel="noopener">احجز</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. How it works (flow) ===== -->
+<style>
+.how{background:var(--alt);overflow:hidden}
+.how .hd2{text-align:center}.how .hd2 .sub{margin-inline:auto}
+.how .status{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.ftabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;max-width:440px;margin:26px auto 0}
+.ftabs button{flex:1;min-height:48px;border:0;border-radius:12px;background:none;font:800 14px Cairo,sans-serif;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.ftabs button b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--blue);font-size:13px}
+.ftabs button[aria-selected=true]{background:var(--blue);color:#fff}.ftabs button[aria-selected=true] b{background:#fff}
+.ftabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fsteps{list-style:none;margin:28px 0 0;padding:0;display:grid}
+.fs{grid-area:1/1;display:grid;justify-items:center;gap:18px;transition:opacity .5s}
+.fs:not(.on){opacity:0;visibility:hidden}
+.fphone{margin:0;width:min(250px,66vw);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fphone .sc{border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(1,40,110,.45)}
+.ft{display:flex;gap:14px;align-items:flex-start;max-width:340px}
+.ft .num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;background:var(--card);color:var(--blue);border:2px solid var(--line);transition:background .4s,color .4s,border-color .4s}
+.fs.on .num{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ft h3{font-size:19px;font-weight:900}.ft p{margin:4px 0 0;color:var(--mute);font-size:15px}
+@media(min-width:900px){
+ .ftabs{display:none}
+ .fsteps{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;position:relative}
+ .fs{grid-area:auto}.fs:not(.on){opacity:1;visibility:visible}.fs:not(.on) .fphone,.fs:not(.on) .ft{opacity:.55}.fphone,.ft{transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+ .fs.on .fphone{transform:translateY(-12px)}
+ .fs:not(:last-child)::after{content:"";position:absolute;width:40px;height:40px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2301286E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M12 19l-7-7 7-7'/%3E%3C/svg%3E") center/18px no-repeat;top:230px;margin-inline-start:calc(100% + 18px - 20px);box-shadow:0 0 0 6px var(--alt);z-index:2}
+ .fs{position:relative;justify-items:center}
+}
+</style>
+<section class="band how" id="how">
+  <div class="wrap">
+    <div class="hd2"><span class="tag">إزاي بتشتغل؟</span><h2>٣ خطوات وكرسيك جاهز</h2><p class="sub">من الموبايل، في كام ضغطة.</p></div>
+    <div class="ftabs" role="tablist" aria-label="خطوات الحجز" id="ftabs"><button type="button" role="tab" data-i="0"><b>١</b>رايح فين؟</button><button type="button" role="tab" data-i="1"><b>٢</b>عربيتك</button><button type="button" role="tab" data-i="2"><b>٣</b>كرسيك</button></div>
+    <ol class="fsteps" id="fsteps">
+      <li class="fs" data-i="0"><figure class="fphone"><div class="sc"><div class="s">
+  <div class="bh"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><p class="k">كرسيك محجوز كل يوم</p><h4>رايح فين كل يوم؟</h4></div>
+  <div class="cd">
+    <div class="fld"><span class="dot"></span><div><small>من</small><b>حلوان</b></div></div>
+    <div class="fld"><span class="sq"></span><div><small>إلى</small><b>مدينة نصر</b></div></div>
+    <span class="pb">اعرض العربيات</span>
+  </div>
+  <div class="sec">الوجهات</div>
+  <div class="g2">
+    <div class="tl"><span class="i"><i data-lucide="building-2"></i></span><div><b>مدينة نصر</b></div></div>
+    <div class="tl"><span class="i"><i data-lucide="building-2"></i></span><div><b>التجمع</b></div></div>
+    <div class="tl"><span class="i"><i data-lucide="building-2"></i></span><div><b>شيراتون</b></div></div>
+    <div class="tl"><span class="i"><i data-lucide="building-2"></i></span><div><b>أكتوبر</b></div></div>
+  </div>
+  <div class="nav"><span class="on"><i data-lucide="house"></i>الرئيسية</span><span><i data-lucide="ticket"></i>اشتراكاتي</span><span><i data-lucide="user-round"></i>حسابي</span></div>
+</div></div></figure><div class="ft"><span class="num">١</span><div><h3>اختار رايح فين</h3><p>من منطقتك لوجهتك، من غير ما تبدّل مواصلات.</p></div></div></li>
+      <li class="fs" data-i="1"><figure class="fphone"><div class="sc"><div class="s">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="top2"><b>حلوان <i data-lucide="arrow-left"></i> مدينة نصر</b><small>العربيات المتاحة</small>
+    <div class="chips"><span class="on">كل المواعيد</span><span>الصبح بدري</span><span>الصبح</span></div></div>
+  <div class="car"><div class="r"><span class="tm">6:15 ص</span><span class="bd">6 كراسي فاضية</span></div><small>حلوان ← مدينة نصر</small>
+    <div class="via"><i data-lucide="route"></i>ركوب من موقف حلوان</div>
+    <div class="ft"><span><i data-lucide="calendar-days"></i>الأحد – الخميس</span><span class="mini">احجز</span></div></div>
+  <div class="car"><div class="r"><span class="tm">6:45 ص</span><span class="bd">4 كراسي فاضية</span></div><small>حلوان ← مدينة نصر</small>
+    <div class="via"><i data-lucide="route"></i>ركوب من موقف حلوان</div>
+    <div class="ft"><span><i data-lucide="calendar-days"></i>الأحد – الخميس</span><span class="mini">احجز</span></div></div>
+  <div class="car"><div class="r"><span class="tm">7:30 ص</span><span class="bd w">آخر 2 كرسي</span></div><small>حلوان ← مدينة نصر</small>
+    <div class="via"><i data-lucide="route"></i>ركوب من موقف حلوان</div></div>
+</div></div></figure><div class="ft"><span class="num">٢</span><div><h3>اختار ميعادك</h3><p>تشوف العربيات على خطك وكام كرسي فاضي في كل ميعاد.</p></div></div></li>
+      <li class="fs" data-i="2"><figure class="fphone"><div class="sc"><div class="s">
+  <div class="bh"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><p class="k">صباح الخير</p><h4>رحلتك الجاية</h4></div>
+  <div class="tk">
+    <div class="nv"><div><small>ذهاب · الأحد</small><b>6:45 ص</b></div><div class="seat">كرسي<b>11</b></div></div>
+    <div class="bd2">
+      <div class="pk"><span class="i"><i data-lucide="map-pin"></i></span><div><b>موقف حلوان</b><small>نقطة الركوب بتاعتك</small></div></div>
+      <div class="two"><span class="a">غيّر الميعاد</span><span class="b">مش هركب</span></div>
+    </div>
+  </div>
+  <div class="rule"><span class="i"><i data-lucide="clock-3"></i></span><div><b>خليك في نقطتك قبل الميعاد</b><small>العربية بتتحرك في ميعادها.</small></div></div>
+  <div class="rule"><span class="i" style="background:#EAF1FE;color:#0459E6"><i data-lucide="user-round-check"></i></span><div><b>الكرسي باسمك إنت بس</b><small>محدش تاني يركب مكانك.</small></div></div>
+  <div class="nav"><span class="on"><i data-lucide="house"></i>الرئيسية</span><span><i data-lucide="ticket"></i>اشتراكاتي</span><span><i data-lucide="user-round"></i>حسابي</span></div>
+</div></div></figure><div class="ft"><span class="num">٣</span><div><h3>كرسيك يتحجز باسمك</h3><p>رقم كرسيك ونقطتك وميعادك قدامك.. وتغيّر الميعاد لو احتجت.</p></div></div></li>
+    </ol>
+    <div class="inl"><a class="btn btn-blue" data-cta="BookClick" href="https://forms.gle/z2jGFJ7Aq1rJMF6B8" target="_blank" rel="noopener">ابدأ الخطوة الأولى <i data-lucide="arrow-left"></i></a></div>
+  </div>
+</section>
+
+<!-- ===== 5. Plans × Personas ===== -->
+<style>
+.plans{display:grid;gap:18px;margin-top:32px}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.plan.hot{border:2px solid var(--blue);box-shadow:0 24px 50px -24px rgba(4,89,230,.4)}
+.ph2{background:linear-gradient(150deg,var(--blue),var(--navy));color:#fff;padding:20px 20px 18px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ph2 .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:800}
+.ph2 .chip svg{width:15px;height:15px;color:var(--gold)}
+.ph2 h3{color:#fff;font-size:28px;font-weight:900;margin-top:10px}
+.ph2 p{margin:2px 0 0;color:#d3def5;font-size:15px}
+.ph2 .vanm{flex:none;width:58px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25))}.ph2 .vanm svg{display:block;width:100%;height:auto}
+.pb2{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.sw{display:grid;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.sw div{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:15px}
+.sw svg{width:16px;height:16px;flex:none;stroke-width:2.6}
+.sw .x{background:var(--alt);color:var(--mute)}.sw .x svg{color:var(--redi)}
+.sw .v{background:var(--tint);color:var(--head);font-weight:800}.sw .v svg{color:var(--blue)}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.plan ul li{display:flex;gap:8px;align-items:center}.plan ul svg{width:16px;height:16px;color:var(--blue);flex:none}
+.plan .btn{margin-top:auto;width:100%}
+.note{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-weight:600;text-align:center;flex-wrap:wrap}
+.note svg{width:20px;height:20px;color:var(--blue)}.note a{color:var(--blue);font-weight:800}
+.plans .seatmap .me,.vanm .me{animation:seatpop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes seatpop{50%{transform:scale(1.12)}}
+</style>
+<section class="band" id="plans">
+  <div class="wrap">
+    <span class="tag">الاشتراكات</span>
+    <h2>اشتراكك على قد مشوارك</h2>
+    <p class="sub">بتنزل كل يوم؟ بشيفتات؟ ولا أيام وأيام؟ اختار اللي شبهك.</p>
+    <div class="plans" id="plansGrid"></div>
+    <p class="note"><i data-lucide="info"></i>السعر بيختلف حسب الخط والعربية. <a data-cta="WhatsAppClick" data-wa="أهلاً كرسيك، عايز أعرف سعر الاشتراك على خطي." href="https://wa.me/201132409288" target="_blank" rel="noopener">اعرف سعر خطك</a></p>
+  </div>
+</section>
+
+<!-- ===== 8. FAQ ===== -->
+<style>
+.faq{background:var(--alt)}
+.faq .wrap{display:grid;gap:28px}
+@media(min-width:860px){.faq .wrap{grid-template-columns:.8fr 1.2fr;align-items:start}}
+.faq .side .btn{margin-top:20px}
+.qs{display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px}
+summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;color:var(--head)}
+summary::-webkit-details-marker{display:none}
+summary svg{width:22px;height:22px;color:var(--blue);flex:none;transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+summary:focus-visible{outline:3px solid var(--gold);border-radius:18px}
+details p{margin:0;padding:0 18px 18px;color:var(--mute)}
+details a{color:var(--blue);font-weight:700}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <div class="side"><span class="tag">أسئلة شائعة</span><h2>عندك سؤال؟</h2><p class="sub">سؤالك مش هنا؟ ابعتهولنا واتساب.</p>
+      <a class="btn btn-ghost" data-cta="WhatsAppClick" data-wa="أهلاً كرسيك، عندي سؤال:" href="https://wa.me/201132409288" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>كلمنا واتساب</a></div>
+    <div class="qs">
+      <details open><summary>إزاي أحجز؟<i data-lucide="chevron-down"></i></summary><p>سجّل بياناتك من <a data-cta="BookClick" href="https://forms.gle/z2jGFJ7Aq1rJMF6B8" target="_blank" rel="noopener">فورم الحجز</a>، واختار نقطتك ووجهتك وميعادك، وكرسيك يتحجز باسمك.</p></details>
+      <details><summary>إيه أيام ومواعيد الخدمة؟<i data-lucide="chevron-down"></i></summary><p>من الأحد للخميس حالياً، والجمعة والسبت هيتضافوا قريب. مفيش مواعيد ثابتة لكل الخطوط، <a data-cta="WhatsAppClick" data-wa="أهلاً كرسيك، إيه المواعيد المتاحة على خطي؟" href="https://wa.me/201132409288" target="_blank" rel="noopener">ابعتلنا خطك</a> ونقولك المواعيد المتاحة.</p></details>
+      <details><summary>الاشتراك بكام؟<i data-lucide="chevron-down"></i></summary><p>السعر بيختلف حسب الخط والعربية. <a data-cta="WhatsAppClick" data-wa="أهلاً كرسيك، عايز أعرف سعر الاشتراك على خطي." href="https://wa.me/201132409288" target="_blank" rel="noopener">ابعتلنا خطك على واتساب</a> ونقولك السعر.</p></details>
+      <details><summary>أقدر أغيّر نقطتي أو ميعادي؟<i data-lucide="chevron-down"></i></summary><p>أكيد، تقدر تغيّر نقطتك أو ميعادك حسب الأماكن المتاحة.</p></details>
+      <details><summary>منطقتي مش في الخطوط، أعمل إيه؟<i data-lucide="chevron-down"></i></summary><p>في خطوط جديدة بتتفتح حسب الطلب. <a data-cta="WhatsAppClick" data-wa="أهلاً كرسيك، عايز خط من [منطقتي] لـ [وجهتي]." href="https://wa.me/201132409288" target="_blank" rel="noopener">ابعتلنا منطقتك ووجهتك</a>.</p></details>
+      <details><summary>العربية فيها كام كرسي؟<i data-lucide="chevron-down"></i></summary><p>١٤ كرسي، وكل راكب له كرسي محجوز باسمه.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. Final CTA ===== -->
+<style>
+.cta-wrap{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.cta{max-width:1140px;margin-inline:auto;background:radial-gradient(600px 300px at 85% 0%,rgba(4,89,230,.75),transparent 70%),var(--navy);color:#fff;border-radius:32px;padding:clamp(36px,6vw,64px) clamp(22px,5vw,64px);text-align:center}
+.cta h2{color:#fff}.cta h2 span{color:var(--gold)}
+.cta p{color:#c8d3ea;margin:10px 0 28px;font-size:17px}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.cta .row .btn{flex:1 1 220px;max-width:300px}
+.btn-wa{background:#fff;color:var(--navy)}
+.wa-num{display:block;margin-top:16px;color:#c8d3ea;font-size:15px}
+</style>
+<div class="cta-wrap">
+  <section class="cta" id="book">
+    <h2>سجّل دلوقتي <span>وكرسيك مستنيك</span></h2>
+    <p>١٤ كرسي بس في العربية.. احجز كرسيك.</p>
+    <div class="row">
+      <a class="btn btn-blue" data-cta="BookClick" href="https://forms.gle/z2jGFJ7Aq1rJMF6B8" target="_blank" rel="noopener">احجز كرسيك <i data-lucide="arrow-left"></i></a>
+      <a class="btn btn-wa" data-cta="WhatsAppClick" data-wa="أهلاً كرسيك، عايز أحجز كرسي." href="https://wa.me/201132409288" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>كلمنا واتساب</a>
+    </div>
+    <div class="stores" style="justify-content:center;margin-top:22px">
+            <!-- المطور: حط الـ deep link بتاع App Store في href -->
+            <a class="store" data-cta="AppStoreClick" data-store="ios" href="#" aria-label="حمّل تطبيق كرسيك من App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+            <!-- المطور: حط الـ deep link بتاع Google Play في href -->
+            <a class="store" data-cta="GooglePlayClick" data-store="android" href="#" aria-label="حمّل تطبيق كرسيك من Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#gplay"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+          </div>
+  </section>
+</div>
+
+<!-- ===== 10. Footer ===== -->
+<style>
+footer{background:var(--navy);color:#b9c6e0;padding:36px max(5vw,18px) 28px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-start;justify-content:space-between}
+footer img{height:38px;width:auto;display:block;margin-bottom:8px}
+footer .slog{color:var(--gold);font-weight:700;margin:0}
+footer nav{display:grid;gap:6px}footer nav b{color:#fff;font-size:14px;margin-bottom:2px}
+footer a{color:#dbe4f5;text-decoration:none;font-weight:600}footer a:hover{color:var(--gold)}
+footer .links{display:flex;flex-wrap:wrap;gap:10px}
+footer .links a{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;background:rgba(255,255,255,.08);padding:10px 16px;border-radius:12px;min-height:44px}
+footer .links svg{width:20px;height:20px}
+footer .cp{flex-basis:100%;font-size:13px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
+@media(max-width:759px){footer{padding-bottom:110px}}
+</style>
+<footer>
+  <div class="wrap">
+    <div><img src="logo-white.png" alt="Korsyk كرسيك"><p class="slog">كرسيك مضمون.. وميعادك ثابت</p></div>
+    <nav aria-label="روابط"><b>الصفحة</b><a href="#routes">الخطوط</a><a href="#plans">الاشتراكات</a><a href="#faq">أسئلة شائعة</a></nav>
+    <div class="links">
+      <a data-cta="WhatsAppClick" href="https://wa.me/201132409288" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span dir="ltr">+20 11 32409288</span></a>
+      <a href="https://www.facebook.com/share/1ZJ6NAmtLt/" target="_blank" rel="noopener"><i data-lucide="facebook"></i>صفحتنا على فيسبوك</a>
+    </div>
+    <div class="stores">
+            <!-- المطور: حط الـ deep link بتاع App Store في href -->
+            <a class="store" data-cta="AppStoreClick" data-store="ios" href="#" aria-label="حمّل تطبيق كرسيك من App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+            <!-- المطور: حط الـ deep link بتاع Google Play في href -->
+            <a class="store" data-cta="GooglePlayClick" data-store="android" href="#" aria-label="حمّل تطبيق كرسيك من Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#gplay"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+          </div>
+    <span class="cp">© كرسيك</span>
+  </div>
+</footer>
+
+<!-- ===== شريط الحجز الثابت على الموبايل ===== -->
+<style>
+.mbar{position:fixed;z-index:40;inset:auto 0 0 0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.mbar.on{transform:none}
+.mbar .btn{min-height:50px;font-size:16px;border-radius:14px}
+.mbar .btn-blue{flex:1}.mbar .wa{width:54px;padding:0;background:var(--wa);color:#fff}.mbar .wa svg{width:26px;height:26px}
+@media(min-width:760px){.mbar{display:none}}
+</style>
+<div class="mbar" id="mbar">
+  <a class="btn btn-blue" data-cta="BookClick" href="https://forms.gle/z2jGFJ7Aq1rJMF6B8" target="_blank" rel="noopener">احجز كرسيك</a>
+  <a class="btn wa" data-cta="WhatsAppClick" data-wa="أهلاً كرسيك، عايز أعرف المواعيد والسعر على خطي." href="https://wa.me/201132409288" target="_blank" rel="noopener" aria-label="كلمنا واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></symbol><symbol id="gplay" viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.8 0 2.4z"/><path fill="#EA4335" d="M13.4 12 3.6 21.7c.3.2.8.2 1.3-.1l11.9-6.2z"/><path fill="#4285F4" d="M16.8 8.6 4.9 2.4c-.5-.3-1-.3-1.3-.1L13.4 12z"/></symbol><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></symbol></svg>
+
+<script>
+{
+  const WA='https://wa.me/201132409288?text=';
+  const book='https://forms.gle/z2jGFJ7Aq1rJMF6B8';
+
+  // رسائل واتساب جاهزة
+  document.querySelectorAll('[data-wa]').forEach(a=>{a.href=WA+encodeURIComponent(a.dataset.wa)});
+
+  // أزرار المتاجر: لحد ما المطور يحط الـ deep link، الضغطة مش بتعمل حاجة
+  document.querySelectorAll('.store').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault()}));
+
+  // تتبّع الضغطات (Meta Pixel / Google Analytics لو موجودين)
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('[data-cta]');if(!a)return;
+    const n=a.dataset.cta,where=(a.closest('section,header,footer,.mbar')||{}).id||'';
+    try{if(window.fbq)fbq('trackCustom',n,{where})}catch(_){}
+    try{if(window.gtag)gtag('event',n,{where})}catch(_){}
+  });
+
+  // خريطة الخطوط: الوجهات مناطق، ونقط النزول جواها، وزووم لما تدوس على وجهة
+  {
+    const wrap=document.getElementById('cmap'),svg=document.getElementById('msvg'),back=document.getElementById('mback'),hint=document.getElementById('mhint');
+    const W0=1000,H0=640;
+    const O=[{n:'حلوان',c:'#E2C044',x:455,y:560},{n:'مايو',c:'#5b9bff',x:585,y:585}];
+    const Z=[
+      {n:'مدينة نصر',x:600,y:265,r:100,mz:3.4,zc:[-16,-4],zcd:[20,20],e:'575 362',c1:'470 470',c2:'540 400',
+       street:[[528,318],[682,210]],
+       s:[{n:'جامعة الأزهر بنين',t:.04,sd:-1},{n:'رابعة',t:.27,sd:-1},{n:'مصطفى النحاس',t:.5,in:1},{n:'أول عباس',t:.73,in:1},{n:'أول مكرم',t:.96,in:1}],
+       hay:[{n:'الحي السادس',x:585,y:318},{n:'الحي السابع',x:630,y:298},{n:'الحي الثامن',x:615,y:345},{n:'الحي العاشر',x:668,y:285}]},
+      {n:'شيراتون',x:665,y:88,r:70,e:'712 150',c1:'790 430',c2:'800 230',mz:2.3,zc:[18,0],zcd:[25,6]},
+      {n:'التجمع',x:840,y:378,r:88,e:'770 425',c1:'620 560',c2:'700 480',mz:2.3,zc:[-10,0],zcd:[30,8]},
+      {n:'أكتوبر',x:140,y:300,r:88,e:'205 360',c1:'380 600',c2:'270 480',mz:2.1,zc:[4,4],zcd:[25,10]}
+    ];
+    let from='حلوان',to='مدينة نصر',drop='',zoomed=false,zz=null,vb=[0,0,W0,H0],k=1,busPath=null,blen=0;
+    const NS='http://www.w3.org/2000/svg';
+    const lerp=(a,b,t)=>a+(b-a)*t;
+    // كل النقط: نقط الشارع + جوا الشارع + الأحياء
+    const nz=Z[0],[[ax,ay],[bx,by]]=nz.street,ux=bx-ax,uy=by-ay,ul=Math.hypot(ux,uy),px=-uy/ul,py=ux/ul;
+    const STOPS=[];
+    nz.s.forEach(s=>{const x=lerp(ax,bx,s.t),y=lerp(ay,by,s.t);STOPS.push({z:nz.n,v:s.n,x,y,lab:s.n,side:s.sd||1});
+      if(s.in)STOPS.push({z:nz.n,v:s.n+' (جوا الشارع)',x:x-px*34,y:y-py*34,lab:'جوا '+s.n.replace('أول ',''),in:1,side:-1,from:[x,y]})});
+    nz.hay.forEach(s=>STOPS.push({z:nz.n,v:s.n,x:s.x,y:s.y,lab:s.n,side:1}));
+    // نقط نزول التجمع
+    const TG=[['التسعين الشمالي',775,351,0,'t'],['مجمع البنوك',825,348,0,'b'],['الجامعة الأمريكية',880,345,0,'t'],
+      ['التسعين الجنوبي',775,399,0,'t'],['نادي رويال (على التسعين الجنوبي، قدام اللوتس الجنوبي)',825,396,'نادي رويال','b'],['كونكورد بلازا',880,393,0,'t'],
+      ['كايروفيستيفال',785,316,'كايرو فيستيفال'],['ميدان النادي (قريب من مفيدا)',838,312,'ميدان النادي'],['أول كوبري الرحاب',885,318,'كوبري الرحاب'],
+      ['الجامعة الكندية (شارع خالد بن الوليد، قسم أول)',785,432,'الجامعة الكندية'],['مكسيم مول',835,428],['ديستريكت 5',882,428],['منطقة الألف مصنع',835,456,'الألف مصنع']];
+    TG.forEach(t=>STOPS.push({z:'التجمع',v:t[0],x:t[1],y:t[2],lab:t[3]||t[0],side:t[4]||1}));
+    // نقط نزول أكتوبر
+    [['جامعة MSA (محور ٢٦ يوليو)',75,280,'جامعة MSA','t'],['جامعة MUST (محور ٢٦ يوليو)',110,277,'جامعة MUST','b'],['الجامعة التكنولوجية (محور ٢٦ يوليو)',145,274,'التكنولوجية','t'],['مول العرب (محور ٢٦ يوليو)',180,271,'مول العرب','b'],['ميدان جهينة (محور ٢٦ يوليو)',214,268,'ميدان جهينة','t'],
+     ['جامعة ٦ أكتوبر (المحور المركزي)',78,336,'جامعة ٦ أكتوبر','t'],['سكوير مول (المحور المركزي)',113,333,'سكوير مول','b'],['داون تاون مول (المحور المركزي)',148,330,'داون تاون','t'],['أكتوبر مول (المحور المركزي)',183,327,'أكتوبر مول','b'],['سيلفر مول (المحور المركزي)',216,324,'سيلفر مول','t'],
+     ['جامعة الأهرام الكندية (المنطقة الصناعية الرابعة)',92,378,'الأهرام الكندية'],['جامعة نيو جيزة (الطريق الصحراوي)',118,232,'نيو جيزة']
+    ].forEach(t=>STOPS.push({z:'أكتوبر',v:t[0],x:t[1],y:t[2],lab:t[3],side:t[4]||1}));
+    // نقط نزول شيراتون
+    [['شارع عبد الحميد بدوي',612,46,'عبد الحميد بدوي'],['راديسون بلو',612,70],['أحمد فخري (كوبري / أبراج دلتا ستارز)',612,94,'أحمد فخري'],['صن سيتي مول',612,118],['مسجد الصديق',612,142],
+     ['مدخل المطار 3',676,52,'مدخل المطار ٣'],['مدخل المطار 2',676,78,'مدخل المطار ٢'],['لولو ماركت',676,104],['شارع المعهد',676,130]
+    ].forEach(t=>STOPS.push({z:'شيراتون',v:t[0],x:t[1],y:t[2],lab:t[3]||t[0],side:1}));
+    const hasS=n=>STOPS.some(t=>t.z===n);
+    const routeD=(o,z)=>'M'+o.x+' '+o.y+' C'+z.c1+' '+z.c2+' '+z.e;
+    let s='<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>'+
+      '<radialGradient id="zg"><stop offset="0" stop-color="#3f7dff" stop-opacity=".45"/><stop offset="1" stop-color="#3f7dff" stop-opacity="0"/></radialGradient></defs>'+
+      '<rect x="-1500" y="-1500" width="4000" height="3600" fill="#0a1c4e"/>';
+    // شبكة شوارع خفيفة
+    let g='';for(let x=-1000;x<=2000;x+=38)g+='M'+x+' -300L'+(x+60)+' 1000';for(let y=-300;y<=1000;y+=34)g+='M-1000 '+y+'L2000 '+(y-40);
+    s+='<path class="grid" vector-effect="non-scaling-stroke" d="'+g+'"/>'+
+      '<ellipse class="main" vector-effect="non-scaling-stroke" cx="500" cy="300" rx="300" ry="235"/>'+
+      '<path class="main" vector-effect="non-scaling-stroke" d="M-1000 345C100 320 300 300 420 290S700 280 1300 440L2000 600"/>'+
+      '<path class="main" vector-effect="non-scaling-stroke" d="M460 900C470 600 520 420 600 300S700 120 760 -200"/>'+
+      '<path class="nile" vector-effect="non-scaling-stroke" d="M395 -200C410 80 380 220 400 330S440 520 430 900"/>'+
+      '<path class="nile2" vector-effect="non-scaling-stroke" d="M395 -200C410 80 380 220 400 330S440 520 430 900"/>'+
+      '<text class="stname" x="404" y="150" transform="rotate(84 404 150)">النيل</text>';
+    Z.forEach((z,i)=>{s+='<g class="zone" data-z="'+z.n+'"><circle class="glow" fill="url(#zg)" cx="'+z.x+'" cy="'+z.y+'" r="'+z.r*1.15+'"/><circle class="ring" vector-effect="non-scaling-stroke" cx="'+z.x+'" cy="'+z.y+'" r="'+z.r+'"/></g>'});
+    O.forEach(o=>Z.forEach(z=>{s+='<path class="rt" data-o="'+o.n+'" data-z="'+z.n+'" stroke="'+o.c+'" vector-effect="non-scaling-stroke" d="'+routeD(o,z)+'"/>'}));
+    s+='<g id="selr"></g>';
+    // شارع النصر والشوارع الجانبية جوا مدينة نصر
+    s+='<path class="street" vector-effect="non-scaling-stroke" d="M'+ax+' '+ay+'L'+bx+' '+by+'"/>';
+    STOPS.filter(t=>t.in).forEach(t=>{s+='<path class="street2" vector-effect="non-scaling-stroke" d="M'+t.from[0]+' '+t.from[1]+'L'+t.x+' '+t.y+'"/>'});
+    s+='<path class="street" vector-effect="non-scaling-stroke" d="M760 352L920 341"/><path class="street" vector-effect="non-scaling-stroke" d="M760 400L920 389"/>'+
+      '<path class="street" vector-effect="non-scaling-stroke" d="M58 282L222 266"/><path class="street" vector-effect="non-scaling-stroke" d="M58 338L222 322"/>';
+    const RN=[['التسعين الشمالي',918,330],['التسعين الجنوبي',918,378],['محور ٢٦ يوليو',60,262],['المحور المركزي',60,318],['شارع النصر',ax-6,ay+14]];
+    // نقط النزول
+    const labT=t=>{const L={t:[0,-11,'middle'],b:[0,20,'middle'],'-1':[-10,4.5,'end'],'1':[10,4.5,'start']}[t.side];return '<text x="'+L[0]+'" y="'+L[1]+'" text-anchor="'+L[2]+'">'+t.lab+'</text>'};
+    RN.forEach(r=>{s+='<g class="pk rn" data-x="'+r[1]+'" data-y="'+r[2]+'" pointer-events="none"><text text-anchor="'+(r[1]>500?'end':'start')+'">'+r[0]+'</text></g>'});
+    STOPS.forEach(t=>{s+='<g class="pk st'+(t.in?' in':'')+'" data-z="'+t.z+'" data-v="'+t.v+'" data-x="'+t.x+'" data-y="'+t.y+'" tabindex="-1" role="button" aria-label="نزول '+t.v+'"><circle r="6"/>'+labT(t)+'</g>'});
+    // أسماء الوجهات
+    Z.forEach(z=>{const c=STOPS.filter(t=>t.z===z.n).length;
+       s+='<g class="pk zl" data-x="'+(z.n==='شيراتون'?z.x+z.r+58:z.x)+'" data-y="'+(z.n==='شيراتون'?z.y-6:(z.s?z.y-z.r+26:z.y-z.r-20))+'" pointer-events="none"><text text-anchor="middle" y="0">'+z.n+'</text>'+(c?'<text class="cnt" text-anchor="middle" y="17">'+String(c).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+' نقطة نزول</text>':'<text class="cnt" text-anchor="middle" y="17">النقط قريب</text>')+'</g>'});
+    // نقط الركوب
+    O.forEach(o=>{s+='<g class="pk og" data-o="'+o.n+'" data-x="'+o.x+'" data-y="'+o.y+'" tabindex="0" role="button" aria-label="الركوب من '+o.n+'"><circle class="pulse" r="11" stroke="'+o.c+'"/><circle class="c" r="11" fill="'+o.c+'"/><circle r="4" fill="#fff"/><text x="0" y="30" text-anchor="middle">'+o.n+'</text></g>'});
+    s+='<g class="pk" id="mbus" data-x="0" data-y="0"><circle r="12" fill="#fff"/><path d="M-5 -4h10v7h-10z M-3 3v2.5 M3 3v2.5" stroke="#01286E" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>';
+    svg.innerHTML=s;
+    const pks=[...svg.querySelectorAll('.pk')],bus=svg.querySelector('#mbus');
+    const setVB=v=>{vb=v;svg.setAttribute('viewBox',v.join(' '));const r=svg.getBoundingClientRect();
+      const sc=Math.min(r.width/v[2],r.height/v[3])||1;k=1/sc;
+      const nar=r.width<600;pks.forEach(g=>{if(g===bus)return;let kk=k;if(nar&&!zoomed){kk=g.classList.contains('st')?k*.55:k*.8}g.setAttribute('transform','translate('+g.dataset.x+' '+g.dataset.y+') scale('+kk+')')})};
+    const fit=()=>{const r=svg.getBoundingClientRect(),a=r.height/r.width;
+      if(!zoomed){if(r.width<600){const w=930,hh=w*a;return [500-w/2,330-hh/2,w,hh]}let w=W0,hh=W0*a;if(hh<H0){hh=H0;w=H0/a}return [(W0-w)/2,(H0-hh)/2,w,hh]}
+      const z=Z.find(q=>q.n===zz)||Z[0],sm=r.width<600,m=sm?z.mz:2.6,o=sm?z.zc:z.zcd,w=Math.max(z.r*m,(z.r*m)/a),hh=w*a;return [z.x+o[0]-w/2,z.y+o[1]-hh/2,w,hh]};
+    let anim=0;
+    const go=()=>{const t0=performance.now(),a=vb.slice(),b=fit();cancelAnimationFrame(anim);
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches){setVB(b);return}
+      const st=now=>{let t=Math.min(1,(now-t0)/650);t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;setVB(a.map((x,i)=>lerp(x,b[i],t)));if(t<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)};
+    const setZoom=z=>{zoomed=z;if(z)zz=to;svg.querySelectorAll('.pk.st').forEach(g=>g.classList.toggle('hid',z&&g.dataset.z!==to));wrap.classList.toggle('zoomed',z);svg.classList.toggle('zoom',z);
+      svg.querySelectorAll('.pk.st').forEach(g=>g.setAttribute('tabindex',z?'0':'-1'));
+      hint.textContent=z?'دوس على نقطة نزولك':'دوس على وجهتك تشوف نقط النزول';upd();go()};
+    const upd=()=>{const sel=svg.querySelector('#selr');sel.innerHTML='';
+      svg.querySelectorAll('.rt').forEach(p=>{const on=p.dataset.o===from&&p.dataset.z===to;p.style.opacity=on?'0':(p.dataset.o===from&&!zoomed?'.4':'0');
+        if(on){sel.innerHTML='<path class="rt selbg" stroke="'+p.getAttribute('stroke')+'" vector-effect="non-scaling-stroke" d="'+p.getAttribute('d')+'"/><path class="rt sel" stroke="'+p.getAttribute('stroke')+'" vector-effect="non-scaling-stroke" d="'+p.getAttribute('d')+'"/>'}});
+      busPath=sel.querySelector('.sel');blen=busPath?busPath.getTotalLength():0;
+      svg.querySelectorAll('.zone').forEach(c=>c.classList.toggle('on',c.dataset.z===to));
+      svg.querySelectorAll('.pk.og').forEach(g=>g.classList.toggle('on',g.dataset.o===from));
+      svg.querySelectorAll('.pk.st').forEach(g=>{g.classList.toggle('on',g.dataset.v===drop);g.setAttribute('aria-pressed',g.dataset.v===drop)});
+      document.getElementById('rFrom').textContent=from;document.getElementById('rTo').textContent=to;
+      document.getElementById('rDrop').textContent=drop?'نزول: '+drop:(hasS(to)?'':'نقط النزول هنا قريب.. اسألنا واتساب');
+      document.getElementById('rWa').href=WA+encodeURIComponent('أهلاً كرسيك، عايز أحجز كرسي من '+from+' لـ '+to+(drop?' (نزول: '+drop+')':'')+'. إيه المواعيد المتاحة والسعر؟')};
+    const pick=fn=>e=>{if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(e.type==='keydown')e.preventDefault();fn(e.currentTarget)};
+    svg.querySelectorAll('.zone').forEach(c=>{const f=pick(el=>{const n=el.dataset.z;if(n!==to)drop='';to=n;upd();setZoom(hasS(n))});c.addEventListener('click',f)});
+    svg.querySelectorAll('.pk.og').forEach(g=>{const f=pick(el=>{from=el.dataset.o;upd()});g.addEventListener('click',f);g.addEventListener('keydown',f)});
+    svg.querySelectorAll('.pk.st').forEach(g=>{const f=pick(el=>{if(!zoomed||to!==el.dataset.z){to=el.dataset.z;setZoom(true)}drop=drop===el.dataset.v?'':el.dataset.v;upd()});g.addEventListener('click',f);g.addEventListener('keydown',f)});
+    back.addEventListener('click',()=>setZoom(false));
+    setVB(fit());upd();
+    try{new ResizeObserver(()=>{cancelAnimationFrame(anim);setVB(fit())}).observe(wrap)}catch(_){}
+    const place=t=>{if(!busPath)return;const p=busPath.getPointAtLength(blen*t);bus.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+k+')')};
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const t0=performance.now();const loop=now=>{place(((now-t0)/4200)%1);requestAnimationFrame(loop)};requestAnimationFrame(loop)}else place(.5);
+  }
+
+  function van(me){
+    // ميكروباص من فوق: السواق + كرسيين قدام، و٤ صفوف × ٣ كراسي = ١٤ كرسي
+    const seat=(x,y,on)=>'<g class="'+(on?'me':'st')+'">'+
+      '<rect x="'+(x-9)+'" y="'+(y-9)+'" width="18" height="15" rx="4.5" fill="'+(on?'#E2C044':'rgba(255,255,255,.34)')+'"/>'+
+      '<rect x="'+(x-10)+'" y="'+(y+5)+'" width="20" height="6" rx="3" fill="'+(on?'#c9a52a':'rgba(255,255,255,.55)')+'"/>'+
+      (on?'<path d="M'+(x-4)+' '+(y-2)+'l3 3 6-6" stroke="#01286E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g>';
+    let s='<svg viewBox="0 0 100 176"><rect x="5" y="3" width="90" height="170" rx="22" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>'+
+      '<path d="M16 20q34-12 68 0l-4 9q-30-8-60 0z" fill="rgba(255,255,255,.45)"/>'+
+      '<rect x="3" y="44" width="4" height="12" rx="2" fill="rgba(255,255,255,.35)"/><rect x="93" y="44" width="4" height="12" rx="2" fill="rgba(255,255,255,.35)"/>'+
+      '<circle cx="26" cy="44" r="8" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.4"/><path d="M18 44h16M26 44v8" stroke="rgba(255,255,255,.7)" stroke-width="2"/>'+
+      '<path d="M14 62h72" stroke="rgba(255,255,255,.2)" stroke-dasharray="3 3"/>';
+    let n=0;const rows=[[[52,46],[76,46]],[[26,80],[50,80],[74,80]],[[26,104],[50,104],[74,104]],[[26,128],[50,128],[74,128]],[[26,152],[50,152],[74,152]]];
+    rows.forEach(r=>r.forEach(([x,y])=>{n++;s+=seat(x,y,n===me)}));
+    return s+'</svg>';
+  }
+  // الاشتراكات على قد المشوار
+  const plans=[
+    {ic:'briefcase',chip:'بتنزل كل يوم',t:'شهري',who:'لو موظف وبتبصم الصبح',x:'البصمة بتطير',v:'ميعادك ثابت كل يوم',f:['كرسي باسمك الشهر كله','نفس النقطة ونفس الميعاد'],b:'احجز الشهري',seat:5,hot:1},
+    {ic:'calendar-clock',chip:'شغلك شيفتات',t:'أسبوعي',who:'لو بتعرف مواعيدك أول الأسبوع',x:'كل أسبوع مواعيد جديدة',v:'تحجز أسبوعك على شيفتاتك',f:['٥ أيام، من الأحد للخميس','كرسي باسمك طول الأسبوع'],b:'احجز الأسبوعي',seat:9},
+    {ic:'graduation-cap',chip:'بتنزل أيام وأيام',t:'يومي',who:'لو طالب أو بتشتغل من البيت',x:'اشتراك لأيام مش هتنزلها',v:'تحجز يوم بيوم على قد ظروفك',f:['كرسي باسمك في اليوم اللي تحتاجه','من غير ما تلتزم بأسبوع أو شهر'],b:'احجز اليومي',seat:12}
+  ];
+  document.getElementById('plansGrid').innerHTML=plans.map(p=>
+    '<article class="plan'+(p.hot?' hot':'')+'"><div class="ph2"><div><span class="chip"><i data-lucide="'+p.ic+'"></i>'+p.chip+'</span><h3>'+p.t+'</h3><p>'+p.who+'</p></div><div class="vanm" aria-hidden="true">'+van(p.seat)+'</div></div>'+
+    '<div class="pb2"><div class="sw"><div class="x"><i data-lucide="x"></i>'+p.x+'</div><div class="v"><i data-lucide="check"></i>'+p.v+'</div></div>'+
+    '<ul>'+p.f.map(x=>'<li><i data-lucide="circle-check"></i>'+x+'</li>').join('')+'</ul>'+
+    '<a class="btn '+(p.hot?'btn-blue':'btn-ghost')+'" data-cta="BookClick" href="'+book+'" target="_blank" rel="noopener">'+p.b+'</a></div></article>').join('');
+
+  // خطوات الحجز: كل خطوة بتسلّم اللي بعدها
+  {
+    const fs=[...document.querySelectorAll('#fsteps .fs')],tb=[...document.querySelectorAll('#ftabs button')],box=document.getElementById('fsteps');
+    let k=0,hold=0,vis=false;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const show=n=>{k=(n+fs.length)%fs.length;fs.forEach((x,i)=>x.classList.toggle('on',i===k));tb.forEach((x,i)=>x.setAttribute('aria-selected',i===k))};
+    show(0);
+    tb.forEach((b,i)=>b.addEventListener('click',()=>{hold=Date.now();show(i)}));
+    fs.forEach((x,i)=>x.addEventListener('mouseenter',()=>{hold=Date.now();show(i)}));
+    let sx=null;box.addEventListener('pointerdown',e=>{sx=e.clientX});box.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){hold=Date.now();show(k+(dx>0?1:-1))}});
+    try{new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(box)}catch(_){vis=true}
+    if(!reduce)setInterval(()=>{if(vis&&!document.hidden&&Date.now()-hold>7000)show(k+1)},3200);
+  }
+
+  // ظهور الأقسام مع السكرول
+  {
+    const els=document.querySelectorAll('.band:not(.hero) .tag,.band:not(.hero) h2,.band:not(.hero) .sub,.seg,.day,.pr,.mapc,.plan,details,.cta,.inl');
+    try{
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+      els.forEach(el=>{const sib=[...el.parentNode.children].filter(x=>x.matches('.steps li,.plan,.feat li,details,.day'));const n=sib.indexOf(el);
+        el.classList.add('rv');if(n>0)el.style.transitionDelay=(n*90)+'ms';io.observe(el)});
+    }catch(_){els.forEach(el=>el.classList.add('in'))}
+  }
+
+  // شريط الحجز يظهر بعد ما زرار الهيرو يختفي
+  const bar=document.getElementById('mbar'),hc=document.getElementById('slides');
+  try{const io=new IntersectionObserver(es=>{bar.classList.toggle('on',!es[0].isIntersecting)});io.observe(hc)}catch(_){bar.classList.add('on')}
+
+  const go=()=>{try{lucide.createIcons({attrs:{'aria-hidden':'true'}})}catch(e){}};
+  if(window.lucide)go();else window.addEventListener('load',go);
+}
+</script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="try{lucide.createIcons({attrs:{'aria-hidden':'true'}})}catch(e){}"></script>
+</body>
+</html>
