@@ -58,8 +58,8 @@ h2{font-size:clamp(26px,5vw,38px);font-weight:900}
 .top{position:sticky}
 .prog{position:absolute;inset-inline:0;bottom:-2px;height:3px;background:color-mix(in srgb,var(--line) 85%,transparent);pointer-events:none}
 .prog .fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:linear-gradient(270deg,var(--gold),#f0d675);border-radius:0 3px 3px 0}
-.prog .pbus{position:absolute;top:50%;inset-inline-start:0;width:22px;height:22px;margin-inline-start:-11px;translate:0 -50%;border-radius:50%;background:var(--navy);border:2px solid var(--gold);display:grid;place-items:center;opacity:0;transition:opacity .3s}
-.prog .pbus svg{width:12px;height:12px}
+.prog .pbus{position:absolute;bottom:0;inset-inline-start:0;width:52px;height:28px;margin-inline-start:-26px;opacity:0;transition:opacity .3s;filter:drop-shadow(0 3px 4px rgba(1,40,110,.35))}
+.prog .pbus svg{display:block;width:100%;height:100%}
 .prog.on .pbus{opacity:1}
 .prog .tick{position:absolute;top:50%;width:8px;height:8px;margin-inline-start:-4px;translate:0 -50%;border-radius:50%;background:#fff;border:2px solid #c9d3e6;box-sizing:border-box;transition:background .3s}
 .prog .tick.on{background:var(--gold);border-color:var(--gold)}
@@ -81,7 +81,7 @@ h2{font-size:clamp(26px,5vw,38px);font-weight:900}
   <a href="#hero" aria-label="كرسيك"><img class="lg-l" src="logo-color.png" alt="Korsyk كرسيك"><img class="lg-d" src="logo-white.png" alt="Korsyk كرسيك"></a>
   <nav aria-label="أقسام الصفحة"><a href="#routes">الخطوط</a><a href="#how">إزاي بتشتغل</a><a href="#plans">الاشتراكات</a><a href="#faq">أسئلة</a></nav>
   <a class="btn btn-blue" data-cta="BookClick" href="https://forms.gle/z2jGFJ7Aq1rJMF6B8" target="_blank" rel="noopener">احجز كرسيك</a>
-  <div class="prog" id="prog" aria-hidden="true"><i class="fill" id="progFill"></i><span class="pbus" id="progBus"><svg viewBox="0 0 24 24"><path d="M6 5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM4 11h16M8 17v2M16 17v2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span></div>
+  <div class="prog" id="prog" aria-hidden="true"><i class="fill" id="progFill"></i><span class="pbus" id="progBus"><svg viewBox="0 0 60 32"><path d="M3 24V15q0-5 5-7l8-4h36q5 0 5 5v15z" fill="#fff" stroke="#01286E" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9l8-3.5h3V13H6q0-3 3-4z" fill="#9cc3ff"/><rect x="23" y="6.5" width="8" height="6.5" rx="1.5" fill="#9cc3ff"/><rect x="33" y="6.5" width="8" height="6.5" rx="1.5" fill="#9cc3ff"/><rect x="43" y="6.5" width="10" height="6.5" rx="1.5" fill="#9cc3ff"/><rect x="3.8" y="16" width="52.4" height="2.4" fill="#0459E6"/><rect x="3.8" y="18.4" width="52.4" height="1.2" fill="#E2C044"/><circle cx="40" cy="19.5" r="5.6" fill="#0459E6" stroke="#fff" stroke-width="1"/><path d="M37.6 16.4h2.6l.9 3.4h2.4q1.3 0 1.3 1.1t-1.3 1.1h-4.6q-.9 0-1.1-.9z" fill="#fff"/><path d="M38.6 18.2l.7.8 1.3-1.5" stroke="#0459E6" stroke-width=".7" fill="none" stroke-linecap="round"/><rect x="2.6" y="16.5" width="2.4" height="2.4" rx=".8" fill="#E2C044"/><circle cx="15" cy="25" r="4.2" fill="#1d2540"/><circle cx="15" cy="25" r="1.7" fill="#c9d3e6"/><circle cx="47" cy="25" r="4.2" fill="#1d2540"/><circle cx="47" cy="25" r="1.7" fill="#c9d3e6"/></svg></span></div>
 </header>
 
 <!-- ===== 1. Hero ===== -->
